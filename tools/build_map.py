@@ -48,29 +48,10 @@ def hav(a, b):
     return 2 * R * math.asin(math.sqrt(h))
 
 
-# 真实坐标（OSM / Photon，24.4N 98.58E 一带；近似点见页面注记）
-COORD = {
-    'airport': (24.39982, 98.53113),   # 德宏芒市国际机场
-    'stay': (24.4400, 98.5850),        # 住处（候选均在市区，近似取市中心）
-    'lunch1': (24.4310, 98.5890),      # 午饭·傣味（市区，近似）
-    'tree': (24.43844, 98.58421),      # 树包塔
-    'bodhi': (24.4380, 98.5877),       # 菩提街 / 阿喝咖啡
-    'silver': (24.42072, 98.59466),    # 勐焕银塔
-    'gold': (24.42652, 98.59593),      # 勐焕大金塔
-    'dinner': (24.4308, 98.5918),      # 晚饭·孔雀宴（近似）
-    'xwc': (24.44621, 98.60031),       # 新玩厂夜市
-    'lang': (24.4299, 98.5730),        # 浪浪家·人保路店（近似）
-    'zao': (24.4430, 98.5815),         # 烂路早点（近似）
-    'market': (24.4333, 98.5766),      # 丙午街集市（近似）
-    'lunch2': (24.4324, 98.5692),      # 午饭·傣家小院（近似）
-    'zhen': (24.42944, 98.58770),      # 勐巴娜西珍奇园
-    'book': (24.42468, 98.59598),      # 雷牙让书店
-    'square': (24.44400, 98.57750),    # 芒市广场
-    'peacock': (24.41218, 98.60061),   # 孔雀湖
-    'xiaoyu': (24.4175, 98.6040),      # 小宇咖啡工坊（近似，孔雀湖片区）
-    'fapa': (24.37395, 98.55716),      # 法帕芒蚌温泉
-    'daizu': (24.4385, 98.6075),       # 傣族古镇
-}
+# 真实坐标来自 map_meta.json["poi"]（WGS84，含 src 来源与 approx 标记）
+POI = META['poi']
+COORD = {k: (v['lat'], v['lon']) for k, v in POI.items()}
+APPROX = [k for k, v in POI.items() if v.get('approx')]
 P = {k: proj(v[0], v[1], CM) for k, v in COORD.items()}
 GY = proj(26.65, 106.63, RM)           # 贵阳
 MS = proj(24.39982, 98.53113, RM)      # 芒市机场
@@ -78,37 +59,36 @@ RL = proj(24.0, 97.85, RM)             # 瑞丽
 
 # 节点中文名（地图气泡 / 可点击）
 NODE_NAME = {
-    'airport': '德宏芒市机场', 'stay': '住处', 'lunch1': '午饭 · 傣味', 'tree': '树包塔',
+    'airport': '德宏芒市机场', 'stay': '住处·禾一·SERENE', 'lunch1': '午饭 · 曼泰（梵诗酒店）', 'tree': '树包塔',
     'bodhi': '菩提街 · 阿喝咖啡', 'silver': '勐焕银塔', 'gold': '大金塔外圈', 'dinner': '晚饭 · 孔雀宴',
     'xwc': '新玩厂夜市', 'lang': '浪浪家洗头', 'zao': '烂路早点', 'market': '丙午街集市',
-    'lunch2': '午饭 · 傣家小院', 'zhen': '勐巴纳西珍奇园', 'book': '雷牙让书店', 'square': '芒市广场',
-    'peacock': '孔雀湖', 'xiaoyu': '小宇咖啡工坊', 'fapa': '法帕芒蚌明泉', 'daizu': '傣族古镇',
+    'lunch2': '午饭 · 傣家小院', 'zhen': '勐巴娜西珍奇园', 'book': '雷牙让书店', 'square': '芒市广场',
+    'peacock': '孔雀湖', 'xiaoyu': '来回咖啡 · 孔雀湖', 'fapa': '法帕芒蚌明泉', 'daizu': '傣族古镇',
 }
-NODE_NAME['zhen'] = '勐巴娜西珍奇园'
 
 # ---------- 线路段 ----------
 # (id, a, b, 里程文案, 颜色, 虚实, 所属 day, branch, 主步骤)
 SEGS = [
-    ('s-air-stay', 'airport', 'stay', '7.1 km', C_GOLD, 'solid', 'd1', '', 'd1-land'),
-    ('s-stay-lunch1', 'stay', 'lunch1', '1.1 km', C_GOLD, 'solid', 'd1', '', 'd1-lunch'),
-    ('s-lunch1-tree', 'lunch1', 'tree', '1.0 km', C_GOLD, 'solid', 'd1', '', 'd1-tree'),
+    ('s-air-stay', 'airport', 'stay', '7.7 km', C_GOLD, 'solid', 'd1', '', 'd1-land'),
+    ('s-stay-lunch1', 'stay', 'lunch1', '1.5 km', C_GOLD, 'solid', 'd1', '', 'd1-lunch'),
+    ('s-lunch1-tree', 'lunch1', 'tree', '1.9 km', C_GOLD, 'solid', 'd1', '', 'd1-tree'),
     ('s-tree-bodhi', 'tree', 'bodhi', '0.4 km', C_GOLD, 'solid', 'd1', '', 'd1-tree'),
-    ('s-bodhi-silver', 'bodhi', 'silver', '2.0 km', C_GOLD, 'solid', 'd1', '', 'd1-silver'),
-    ('s-silver-gold', 'silver', 'gold', '0.7 km', C_GOLD, 'solid', 'd1', '', 'd1-gold'),
-    ('s-gold-dinner', 'gold', 'dinner', '0.6 km', C_GOLD, 'solid', 'd1', '', 'd1-dinner'),
-    ('s-dinner-xwc', 'dinner', 'xwc', '1.9 km', C_GOLD, 'solid', 'd1', '', 'd1-xwc'),
-    ('s-xwc-lang', 'xwc', 'lang', '3.3 km', C_GOLD, 'solid', 'd1', '', 'd1-lang'),
-    ('s-lang-stay', 'lang', 'stay', '1.7 km', C_GOLD, 'solid', 'd1', '', 'd1-back'),
-    ('s-zao-market', 'zao', 'market', '1.2 km', C_GREEN, 'solid', 'd2', '', 'd2-market'),
-    ('s-market-lunch2', 'market', 'lunch2', '0.8 km', C_GREEN, 'solid', 'd2', '', 'd2-lunch'),
-    ('s-lunch2-stay', 'lunch2', 'stay', '1.8 km', C_GREEN, 'solid', 'd2', '', 'd2-nap'),
-    ('s-stay-zhen', 'stay', 'zhen', '1.2 km', C_GREEN, 'solid', 'd2', '', 'd2-zhen'),
+    ('s-bodhi-silver', 'bodhi', 'silver', '2.2 km', C_GOLD, 'solid', 'd1', '', 'd1-silver'),
+    ('s-silver-gold', 'silver', 'gold', '0.5 km', C_GOLD, 'solid', 'd1', '', 'd1-gold'),
+    ('s-gold-dinner', 'gold', 'dinner', '2.7 km', C_GOLD, 'solid', 'd1', '', 'd1-dinner'),
+    ('s-dinner-xwc', 'dinner', 'xwc', '3.0 km', C_GOLD, 'solid', 'd1', '', 'd1-xwc'),
+    ('s-xwc-lang', 'xwc', 'lang', '4.0 km', C_GOLD, 'solid', 'd1', '', 'd1-lang'),
+    ('s-lang-stay', 'lang', 'stay', '3.7 km', C_GOLD, 'solid', 'd1', '', 'd1-back'),
+    ('s-zao-market', 'zao', 'market', '2.1 km', C_GREEN, 'solid', 'd2', '', 'd2-market'),
+    ('s-market-lunch2', 'market', 'lunch2', '0.7 km', C_GREEN, 'solid', 'd2', '', 'd2-lunch'),
+    ('s-lunch2-stay', 'lunch2', 'stay', '3.4 km', C_GREEN, 'solid', 'd2', '', 'd2-nap'),
+    ('s-stay-zhen', 'stay', 'zhen', '1.6 km', C_GREEN, 'solid', 'd2', '', 'd2-zhen'),
     ('s-zhen-book', 'zhen', 'book', '1.0 km', C_GREEN, 'solid', 'd2', '', 'd2-book'),
-    ('s-book-square', 'book', 'square', '2.8 km', C_GREEN, 'solid', 'd2', '', 'd2-square'),
-    ('s-stay-peacock', 'stay', 'peacock', '3.5 km', C_TEAL, 'dash', 'd3a', 'only-a', 'd3a-lake'),
-    ('s-peacock-fapa', 'peacock', 'fapa', '6.1 km', C_TEAL, 'dash', 'd3a', 'only-a', 'd3a-fapa'),
-    ('s-fapa-stay', 'fapa', 'stay', '7.9 km', C_TEAL, 'dash', 'd3a', 'only-a', 'd3a-back'),
-    ('s-stay-cfapa', 'stay', 'fapa', '7.9 km', C_BLUE, 'dash', 'd3c', 'only-c', 'd3c-fapa'),
+    ('s-book-square', 'book', 'square', '2.9 km', C_GREEN, 'solid', 'd2', '', 'd2-square'),
+    ('s-stay-peacock', 'stay', 'peacock', '0.8 km', C_TEAL, 'dash', 'd3a', 'only-a', 'd3a-lake'),
+    ('s-peacock-fapa', 'peacock', 'fapa', '7.2 km', C_TEAL, 'dash', 'd3a', 'only-a', 'd3a-fapa'),
+    ('s-fapa-stay', 'fapa', 'stay', '7.2 km', C_TEAL, 'dash', 'd3a', 'only-a', 'd3a-back'),
+    ('s-stay-cfapa', 'stay', 'fapa', '7.2 km', C_BLUE, 'dash', 'd3c', 'only-c', 'd3c-fapa'),
 ]
 SEG_BY_ID = {s[0]: s for s in SEGS}
 SEG_BY_PAIR = {(s[1], s[2]): s[0] for s in SEGS}
@@ -141,9 +121,38 @@ def esc(s):
 
 
 # ---------- 里程标签自动避让 ----------
+def seg_rect_cross(x1, y1, x2, y2, box):
+    xmin, ymin, xmax, ymax = box
+    dx, dy = x2 - x1, y2 - y1
+    p = (-dx, dx, -dy, dy)
+    q = (x1 - xmin, xmax - x1, y1 - ymin, ymax - y1)
+    u1, u2 = 0.0, 1.0
+    for pi, qi in zip(p, q):
+        if abs(pi) < 1e-9:
+            if qi < 0:
+                return False
+        else:
+            t = qi / pi
+            if pi < 0:
+                if t > u2:
+                    return False
+                if t > u1:
+                    u1 = t
+            else:
+                if t < u1:
+                    return False
+                if t < u2:
+                    u2 = t
+    return u1 <= u2
+
+
 MILE_FS = 9.5
 placed_boxes = []
-node_boxes = [(P[k][0] - 11, P[k][1] - 11, P[k][0] + 11, P[k][1] + 11) for k in P]
+node_boxes = [(P[k][0] - 12, P[k][1] - 12, P[k][0] + 12, P[k][1] + 12) for k in P]
+# 傣族古镇地标文字与 C 线出图说明也作为障碍物
+node_boxes.append((P['daizu'][0] + 6, P['daizu'][1] - 8, P['daizu'][0] + 56, P['daizu'][1] + 8))
+node_boxes.append((960, 982, 1002, 1022))
+seg_lines = [(P[a][0], P[a][1], P[b][0], P[b][1]) for sid, a, b, *_ in SEGS]
 mile_labels = []
 for sid, a, b, txt, col, style, day, br, step in SEGS:
     x1, y1 = P[a]
@@ -152,22 +161,27 @@ for sid, a, b, txt, col, style, day, br, step in SEGS:
     dx, dy = x2 - x1, y2 - y1
     L = math.hypot(dx, dy) or 1.0
     nx, ny = -dy / L, dx / L
+    tx, ty = dx / L, dy / L
     tw = text_w(txt, MILE_FS)
     bw, bh = tw + 8, 15
     best = None
-    for off in (14, -14, 26, -26, 38, -38, 50, -50):
-        cx, cy = mx + nx * off, my + ny * off
-        box = (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2)
-        if box[0] < 2 or box[2] > CW - 2 or box[1] < 2 or box[3] > CH - 2:
-            pen = 500
-        else:
-            pen = 0
-        for ob in placed_boxes + node_boxes:
-            ox = max(0, min(box[2], ob[2]) - max(box[0], ob[0]))
-            oy = max(0, min(box[3], ob[3]) - max(box[1], ob[1]))
-            pen += ox * oy * 2
-        if best is None or pen < best[0]:
-            best = (pen, cx, cy, box)
+    for gap in (14, -14, 26, -26, 38, -38, 50, -50, 64, -64, 78, -78):
+        for slide in (0, 24, -24, 48, -48):
+            cx, cy = mx + nx * gap + tx * slide, my + ny * gap + ty * slide
+            box = (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2)
+            if box[0] < 2 or box[2] > CW - 2 or box[1] < 2 or box[3] > CH - 2:
+                pen = 2000
+            else:
+                pen = 0
+            for ob in placed_boxes + node_boxes:
+                ox = max(0, min(box[2], ob[2]) - max(box[0], ob[0]))
+                oy = max(0, min(box[3], ob[3]) - max(box[1], ob[1]))
+                pen += ox * oy * 4
+            for lx1, ly1, lx2, ly2 in seg_lines:
+                if seg_rect_cross(lx1, ly1, lx2, ly2, box):
+                    pen += 120
+            if best is None or pen < best[0]:
+                best = (pen, cx, cy, box)
     _, cx, cy, box = best
     placed_boxes.append(box)
     mile_labels.append(dict(sid=sid, txt=txt, color=col, cx=cx, cy=cy, box=box, day=day, br=br, step=step))
@@ -197,18 +211,19 @@ STEPS = [
          meta='1/1 10:20 DR5325 起飞 → 12:10 落地 · 已出票 ¥1031', meta_short='1h50m · 已出票', dur=3300),
     dict(id='d1-land', time='12:10', day='d1', branch='', layer='city',
          title='落地芒市 · 打车去住处',
-         desc='德宏芒市机场 → 住处约 7.1 km 直线；打车 / 接机 17–20 分钟，12:50 前到。',
-         meta='7.1 km 直线 · 打车 17–20 分钟', meta_short='7.1 km · 17–20 分钟',
+         desc='德宏芒市机场 → 住处约 7.7 km 直线（车程约 10 km）；打车 / 接机 20–25 分钟，12:50 前到。',
+         meta='7.7 km 直线 · 打车 20–25 分钟', meta_short='7.7 km · 20–25 分钟',
          nodes=['airport', 'stay'], node='airport', segs=['s-air-stay']),
     dict(id='d1-stay', time='12:50', day='d1', branch='', layer='city', todo=True,
-         title='入住放行李', tag='待定',
-         desc='民宿还没拍板：携程 梵溪 ¥780 双早 / 一枕云 ¥531 / PERO品睿 ¥886 / 篱笆宿 ¥1187 / 森活野社 ¥1452 / 全季 ¥1526。到店先放行李（12:50–13:15）。',
-         meta='待定 · 价表与对照在第 2 页「预算与准备」', meta_short='待定',
+         title='入住 禾一·SERENE（1/1 已订）', tag='已订 ¥207.51', tag_cls='',
+         desc='1/1 晚已订：芒市禾一·SERENE 观景美宿（傣族古镇·大金塔店）菩提枕梦榻榻米大床房，14:00 后入住，无早，含酸茶品鉴 / 凉饮 / 零食 / 水果 / 午后咖啡 / 管家 / DIY 手串，延迟退房至 14:00 视房态；12/30 21:08 后不可取消。1/2、1/3 两晚到芒市再看（1/2 当天看房再订）；备选单晚价（12/30 20:10 实查）：一枕云 ¥168 / 柒柒小筑 ¥216 / 梵溪花园 ¥260 双早 / PERO品睿 ¥322 / 篱笆宿 ¥395 / 云起私汤 ¥410 双早 / 屿上 ¥514 双早 / 全季 ¥652。位置：仙池路 89 号商铺 31 号（芒晃村片区；大金塔东约 0.8 km、孔雀湖入口北约 0.8 km、傣族古镇南约 1.6 km 直线，步行/电驴 10–20 分钟）。到店先放行李（12:50–13:15）。',
+         meta='1/1 已订 ¥207.51 · 1/2–1/3 到芒市再看 · 单晚价表见第 2 页「预算与准备」',
+         meta_attr='1/1 已订 ¥207.51 · 1/2–1/3 到店再定', meta_short='1/1 已订 ¥207.51',
          nodes=['stay'], node='stay', segs=[]),
     dict(id='d1-lunch', time='13:15', day='d1', branch='', layer='city',
          title='午饭 · 第一顿热乎的',
-         desc='机上无餐，先吃饱：梵诗漫泰（缅甸/东南亚菜，人均 ¥80–100）、小瓦碴厨房（¥85）或爱华手抓饭（¥45）。',
-         meta='1.1 km 直线 · 住处→午饭', meta_short='1.1 km',
+         desc='机上无餐，先吃饱：曼泰餐厅（梵诗酒店一楼，原写梵诗漫泰；缅甸/东南亚菜，人均 ¥80–100）、小瓦碴厨房（¥85）或爱华手抓饭（¥45）。',
+         meta='1.5 km 直线 · 住处→午饭', meta_short='1.5 km',
          nodes=['stay', 'lunch1'], node='lunch1', segs=['s-stay-lunch1']),
     dict(id='d1-ebike', time='14:30', day='d1', branch='', layer='city',
          title='租电驴 · 云游畅骑',
@@ -218,7 +233,7 @@ STEPS = [
     dict(id='d1-tree', time='14:40', day='d1', branch='', layer='city',
          title='树包塔 + 菩提街',
          desc='树包塔（免费，5 分钟）→ 菩提街棕榈大道 → 还来小吃店黄墙红字；电驴约 10 分钟。',
-         meta='午饭→树包塔 1.0 km · 树包塔→菩提街 0.4 km 直线', meta_short='1.0 km + 0.4 km',
+         meta='午饭→树包塔 1.9 km · 树包塔→菩提街 0.4 km 直线', meta_short='1.9 km + 0.4 km',
          nodes=['lunch1', 'tree', 'bodhi'], node='tree', segs=['s-lunch1-tree', 's-tree-bodhi']),
     dict(id='d1-ahe', time='15:40', day='d1', branch='', layer='city',
          title='阿喝咖啡（菩提店）',
@@ -228,32 +243,32 @@ STEPS = [
     dict(id='d1-silver', time='16:15', day='d1', branch='', layer='city',
          title='勐焕银塔 · 日落 + 亮灯',
          desc='¥38 起，16:15 进园；天空之镜机位，浅色穿搭；山顶风大加外套。一次看日落 + 亮灯。',
-         meta='菩提街→银塔 2.0 km 直线 · 电驴约 10 分钟', meta_short='2.0 km · 电驴 10 分钟',
+         meta='菩提街→银塔 2.2 km 直线 · 电驴约 12 分钟', meta_short='2.2 km · 电驴 12 分钟',
          nodes=['bodhi', 'silver'], node='silver', segs=['s-bodhi-silver']),
     dict(id='d1-gold', time='18:00', day='d1', branch='', layer='city',
          title='大金塔外圈',
          desc='不进塔，外圈看远景（免票）；风口不录口播。',
-         meta='银塔→金塔 0.7 km 直线', meta_short='0.7 km',
+         meta='银塔→金塔 0.5 km 直线', meta_short='0.5 km',
          nodes=['silver', 'gold'], node='gold', segs=['s-silver-gold']),
     dict(id='d1-dinner', time='19:00', day='d1', branch='', layer='city',
          title='晚饭 · 孔雀宴',
          desc='品德宏·孔雀宴（¥62）或 梦幻德宏（¥51）；排队 &gt;30 分钟立刻换 勐焕傣家 / 圣亚庄园。',
-         meta='金塔→晚饭 0.6 km 直线', meta_short='0.6 km',
+         meta='金塔→晚饭 2.7 km 直线', meta_short='2.7 km',
          nodes=['gold', 'dinner'], node='dinner', segs=['s-gold-dinner']),
     dict(id='d1-xwc', time='20:30', day='d1', branch='', layer='city',
          title='新玩厂夜市',
          desc='轻逛：1 元串 / 甩粑粑 / 泡鲁达。',
-         meta='晚饭→夜市 1.9 km 直线', meta_short='1.9 km',
+         meta='晚饭→夜市 3.0 km 直线', meta_short='3.0 km',
          nodes=['dinner', 'xwc'], node='xwc', segs=['s-dinner-xwc']),
     dict(id='d1-lang', time='21:30', day='d1', branch='', layer='city',
          title='浪浪家缅式洗头',
          desc='人保路店营业到 24:00，21:30 时段；人均 ¥73–99，<b>务必提前预约</b>；80 分钟团购 ¥92–111。',
-         meta='夜市→浪浪家 3.3 km 直线 · 打车', meta_short='3.3 km · 打车',
+         meta='夜市→浪浪家 4.0 km 直线 · 打车', meta_short='4.0 km · 打车',
          nodes=['xwc', 'lang'], node='lang', segs=['s-xwc-lang']),
     dict(id='d1-back', time='22:30', day='d1', branch='', layer='city',
          title='回住处',
          desc='洗完直接回住处休息，第一天收工。',
-         meta='浪浪家→住处 1.7 km 直线', meta_short='1.7 km',
+         meta='浪浪家→住处 3.7 km 直线', meta_short='3.7 km',
          nodes=['lang', 'stay'], node='stay', segs=['s-lang-stay']),
     # Day 2
     dict(id='d2-zao', time='08:30', day='d2', branch='', layer='city',
@@ -263,23 +278,23 @@ STEPS = [
          nodes=['zao'], node='zao', segs=[]),
     dict(id='d2-market', time='10:00', day='d2', branch='', layer='city',
          title='丙午街集市',
-         desc='上午集市，12 点后收摊；手作豆荚、当季草莓蓝莓，顺路 云边裂织 / 载勐商店。',
-         meta='早点→集市 1.2 km 直线', meta_short='1.2 km',
+         desc='上午集市（导航丙午路与德瑞路交叉口，8–11 点最热闹），12 点后收摊；手作豆荚、当季草莓蓝莓，顺路 云边裂织 / 载勐商店。',
+         meta='早点→集市 2.1 km 直线', meta_short='2.1 km',
          nodes=['zao', 'market'], node='market', segs=['s-zao-market']),
     dict(id='d2-lunch', time='12:00', day='d2', branch='', layer='city',
          title='午饭 · 傣家小院',
-         desc='丙午村傣家小院 或 兰英锅贴（农垦路）。',
-         meta='集市→午饭 0.8 km 直线', meta_short='0.8 km',
+         desc='丙门村傣家小院 或 兰英锅贴（农垦路）。',
+         meta='集市→午饭 0.7 km 直线', meta_short='0.7 km',
          nodes=['market', 'lunch2'], node='lunch2', segs=['s-market-lunch2']),
     dict(id='d2-nap', time='14:00', day='d2', branch='', layer='city',
          title='回住处午休',
          desc='午休回血 + 拍午后阳光胶片人像。',
-         meta='午饭→住处 1.8 km 直线', meta_short='1.8 km',
+         meta='午饭→住处 3.4 km 直线', meta_short='3.4 km',
          nodes=['lunch2', 'stay'], node='stay', segs=['s-lunch2-stay']),
     dict(id='d2-zhen', time='15:30', day='d2', branch='', layer='city',
          title='勐巴娜西珍奇园',
          desc='¥38–40，携程未挂线上票、现场购票；散养孔雀逛 1 小时。',
-         meta='住处→珍奇园 1.2 km 直线', meta_short='1.2 km',
+         meta='住处→珍奇园 1.6 km 直线', meta_short='1.6 km',
          nodes=['stay', 'zhen'], node='zhen', segs=['s-stay-zhen']),
     dict(id='d2-book', time='17:00', day='d2', branch='', layer='city',
          title='雷牙让书店',
@@ -289,7 +304,7 @@ STEPS = [
     dict(id='d2-square', time='19:30', day='d2', branch='', layer='city',
          title='芒市广场打跳',
          desc='广场跟着本地人打跳，旁边解决晚饭。',
-         meta='书店→广场 2.8 km 直线', meta_short='2.8 km',
+         meta='书店→广场 2.9 km 直线', meta_short='2.9 km',
          nodes=['book', 'square'], node='square', segs=['s-book-square']),
     dict(id='d2-bbq', time='21:00', day='d2', branch='', layer='city',
          title='烧烤 / 泡鲁达盲测',
@@ -305,22 +320,22 @@ STEPS = [
     dict(id='d3a-lake', time='09:30', day='d3', branch='A', layer='city',
          title='孔雀湖 9 km 环湖',
          desc='睡到自然醒，电驴环孔雀湖 9 km，湖光配胶片。',
-         meta='住处→孔雀湖 3.5 km 直线', meta_short='3.5 km',
+         meta='住处→孔雀湖 0.8 km 直线', meta_short='0.8 km',
          nodes=['stay', 'peacock'], node='peacock', segs=['s-stay-peacock']),
     dict(id='d3a-coffee', time='11:30', day='d3', branch='A', layer='city',
-         title='小宇咖啡工坊',
-         desc='手冲歇脚（位置近似，导航到店）；午前回市区或直接去法帕。',
-         meta='孔雀湖片区 · 位置近似', meta_short='手冲',
+         title='来回咖啡 · 孔雀湖',
+         desc='手冲歇脚（孔雀湖生态旅游区仙池路 71 号附 9 号；原计划的小宇咖啡工坊经核实不在芒市，已换成孔雀湖实店）；午前回市区或直接去法帕。',
+         meta='孔雀湖片区 · 来回咖啡（孔雀湖店）', meta_short='手冲',
          nodes=['xiaoyu'], node='xiaoyu', segs=[]),
     dict(id='d3a-fapa', time='14:00', day='d3', branch='A', layer='city',
          title='法帕芒蚌明泉',
          desc='门票 ¥68 + 押金 ¥20；加 ¥198/间 开私汤包间（2 大 2 小限 3 小时）；<b>必须自带泳衣泳帽</b>；打车 ¥20–35，晚回不好打车。',
-         meta='孔雀湖→法帕 6.1 km 直线', meta_short='6.1 km',
+         meta='孔雀湖→法帕 7.2 km 直线', meta_short='7.2 km',
          nodes=['peacock', 'xiaoyu', 'fapa'], node='fapa', segs=['s-peacock-fapa']),
     dict(id='d3a-back', time='17:30', day='d3', branch='A', layer='city',
          title='回住处',
          desc='农家乐晚饭或二刷小店，晚上再做一次缅式洗头也行。',
-         meta='法帕→住处 7.9 km 直线 · 打车 15 分钟', meta_short='7.9 km',
+         meta='法帕→住处 7.2 km 直线 · 打车 15–20 分钟', meta_short='7.2 km',
          nodes=['fapa', 'stay'], node='stay', segs=['s-fapa-stay']),
     # Day 3 · B（区域图）
     dict(id='d3b-car', time='08:00', day='d3', branch='B', layer='region',
@@ -352,12 +367,12 @@ STEPS = [
     dict(id='d3c-fapa', time='14:00', day='d3', branch='C', layer='city',
          title='法帕温泉解乏',
          desc='下午回法帕芒蚌明泉：¥68/人 + 押金 ¥20，私汤包间 ¥198/3h；自带泳衣泳帽。',
-         meta='住处→法帕 7.9 km 直线 · 打车 15 分钟', meta_short='7.9 km',
+         meta='住处→法帕 7.2 km 直线 · 打车 15–20 分钟', meta_short='7.2 km',
          nodes=['stay', 'fapa'], node='fapa', segs=['s-stay-cfapa']),
     dict(id='d3c-back', time='17:30', day='d3', branch='C', layer='city',
          title='回住处',
          desc='傍晚回城，晚上二刷小店或洗头收尾。',
-         meta='法帕→住处 7.9 km 直线', meta_short='7.9 km',
+         meta='法帕→住处 7.2 km 直线', meta_short='7.2 km',
          nodes=['fapa', 'stay'], node='stay', segs=[]),
     # Day 4
     dict(id='d4-breakfast', time='09:00', day='d4', branch='', layer='city',
@@ -367,8 +382,8 @@ STEPS = [
          nodes=['stay'], node='stay', segs=[]),
     dict(id='d4-airport', time='10:45', day='d4', branch='', layer='city',
          title='去芒市机场',
-         desc='住处 → 德宏芒市机场约 17–20 分钟，提前到机场值机。',
-         meta='7.1 km 直线 · 打车 17–20 分钟', meta_short='7.1 km · 17–20 分钟',
+         desc='住处 → 德宏芒市机场约 20–25 分钟（直线 7.7 km），提前到机场值机。',
+         meta='7.7 km 直线 · 打车 20–25 分钟', meta_short='7.7 km · 20–25 分钟',
          nodes=['stay', 'airport'], node='airport', segs=['s-air-stay']),
     dict(id='d4-fly', time='13:00', day='d4', branch='', layer='region', flight='back', todo=True,
          title='返程 GY7318（待定）', tag='待定',
@@ -504,7 +519,7 @@ def render_svg():
         a('<g class="node" data-node="%s" tabindex="0">' % k)
         a('<circle cx="%.1f" cy="%.1f" r="13" fill="transparent"/>' % P[k])
         a('<circle class="ring" cx="%.1f" cy="%.1f" r="11" fill="none" stroke="%s" stroke-width="2.5" opacity="0"/>' % (P[k][0], P[k][1], col))
-        a('<circle cx="%.1f" cy="%.1f" r="6" fill="#FFFFFF" stroke="%s" stroke-width="3.2"/>' % (P[k][0], P[k][1], col))
+        a('<circle cx="%.1f" cy="%.1f" r="5.5" fill="#FFFFFF" stroke="%s" stroke-width="3"/>' % (P[k][0], P[k][1], col))
         a('<circle cx="%.1f" cy="%.1f" r="2" fill="%s"/>' % (P[k][0], P[k][1], col))
         a('</g>')
     for k in ['peacock', 'xiaoyu', 'fapa']:
@@ -513,7 +528,7 @@ def render_svg():
         a('<g class="%s" data-node="%s" tabindex="0">' % (cls, k))
         a('<circle cx="%.1f" cy="%.1f" r="13" fill="transparent"/>' % P[k])
         a('<circle class="ring" cx="%.1f" cy="%.1f" r="11" fill="none" stroke="%s" stroke-width="2.5" opacity="0"/>' % (P[k][0], P[k][1], col))
-        a('<circle cx="%.1f" cy="%.1f" r="6" fill="#FFFFFF" stroke="%s" stroke-width="3.2"/>' % (P[k][0], P[k][1], col))
+        a('<circle cx="%.1f" cy="%.1f" r="5.5" fill="#FFFFFF" stroke="%s" stroke-width="3"/>' % (P[k][0], P[k][1], col))
         a('<circle cx="%.1f" cy="%.1f" r="2" fill="%s"/>' % (P[k][0], P[k][1], col))
         a('</g>')
     # 傣族古镇地标（不可点）
@@ -584,7 +599,7 @@ def render_step(st):
         cls.append('br')
     segs = ','.join(st['segs'])
     nodes = ','.join(st['nodes'])
-    tag = '<span class="tag todo-tag">%s</span>' % st['tag'] if st['tag'] else ''
+    tag = '<span class="tag %s">%s</span>' % (st.get('tag_cls', 'todo-tag'), st['tag']) if st['tag'] else ''
     branch_tag = '<span class="tag br-tag">%s</span>' % BRANCH_NAME[st['branch']] if st['branch'] else ''
     return (
         '<div class="%s" id="step-%s" data-id="%s" data-day="%s" data-branch="%s" data-layer="%s" '
@@ -600,7 +615,7 @@ def render_step(st):
     ) % (
         ' '.join(cls), st['id'], st['id'], st['day'], st['branch'], st['layer'],
         st['vx'], st['vy'], st['vw'], segs, nodes, st['node'],
-        st['flight'], st['dur'], esc(st['time']), esc(st['title']), esc(st['meta']), esc(NODE_NAME.get(st['node'], '')),
+        st['flight'], st['dur'], esc(st['time']), esc(st['title']), esc(st.get('meta_attr', st['meta'])), esc(NODE_NAME.get(st['node'], '')),
         esc(st['time']), esc(st['title']), branch_tag + tag, st['desc'], esc(st['meta']),
     )
 
@@ -1023,7 +1038,7 @@ __CSS__
   <span class="kicker">2027 跨年 · 两人总略 · 攻略</span>
   <h1>跨年芒市 · 躺吃慢游攻略</h1>
   <p>2027-01-01 周五 → 01-04 周一 · 2 人 · 3 晚住芒市 + 1/3 弹性开关 · 预算约 ¥5000</p>
-  <div class="top-todo">⏳ 待定红标：1/4（周一）请假批复 → 立刻买返程票 · 民宿待拍板 · 1/3 开关 1/2 晚 21:00 拍板</div>
+  <div class="top-todo">⏳ 待定红标：1/4（周一）请假批复 → 立刻买返程票 · 1/2–1/3 两晚住宿到芒市再看（1/1 已订禾一·SERENE） · 1/3 开关 1/2 晚 21:00 拍板</div>
 </header>
 <nav class="tabs"><a class="cur" href="index.html">一 · 攻略</a><a href="pending.html">二 · 预算与准备</a></nav>
 <main>
@@ -1047,7 +1062,7 @@ __SVG__
     <span><i class="d3c"></i>Day 3 C 近郊（蓝虚线）</span>
     <span><i class="todo-line"></i>红标 = 未定项</span>
   </div>
-  <p class="small map-note">底图 © Esri World Street Map · 数据 © OpenStreetMap contributors · 段上为点位间直线里程（实际略长）；近似点位：住处、午饭、晚饭、浪浪家、烂路早点、丙午街集市、小宇咖啡 · 点地图节点或线路可跳到对应步骤。</p>
+  <p class="small map-note">底图 © Esri World Street Map · 数据 © OpenStreetMap contributors · 段上为点位间直线里程（实际略长）；坐标：百度地图 POI / 携程酒店定位（BD-09 已转 WGS84），丙午街集市取丙午路与德瑞路交叉口街段中心（±50 m） · 点地图节点或线路可跳到对应步骤。</p>
   <div class="map-ctrl">
     <button id="btnPlay" type="button">▶ 播放路线</button>
     <button id="btnPrev" type="button" aria-label="上一步">⏮</button>
@@ -1065,7 +1080,7 @@ __STEPS__
   <table class="kv">
     <tr><th>去程（已出票）</th><td><b>1/1 10:20 DR5325</b> 贵阳 T2 → 12:10 德宏芒市<br><span class="small">2 人 ¥1031 · 免费托运 15kg/人 · 无餐食 · <b>09:50 值机截载</b></span></td></tr>
     <tr><th>返程（待定）</th><td>1/4 13:00 <b>GY7318</b>（¥482/人，2 人 ¥964，余票少量）优先；备选 3U6442 13:10（¥570/人，2 人 ¥1140）<br><span class="small">携程对照：GY7318 2 人 ¥1100–1140（贵 ¥136 起）；3U6442 ¥1140 持平 → 第 2 页有对照表</span></td></tr>
-    <tr><th>住宿（待定）</th><td>3 晚不换房，携程 梵溪 ¥780 双早最低 / 一枕云 ¥531 / PERO品睿 ¥886 / 篱笆宿 ¥1187 / 森活野社 ¥1452 / 全季 ¥1526；飞猪对照 ¥940–1561 <span class="small">→ 第 2 页有价表</span></td></tr>
+    <tr><th>住宿</th><td><b>1/1 晚已订：禾一·SERENE 观景美宿（傣族古镇·大金塔店）¥207.51 已付</b>（无早，14:00 后入住）；<b>1/2–1/3 两晚到芒市再看</b>，单晚备选：一枕云 ¥168 / 柒柒小筑 ¥216 / 梵溪花园 ¥260 双早 / PERO品睿 ¥322 / 篱笆宿 ¥395 / 云起私汤 ¥410 双早 / 屿上 ¥514 双早 / 全季 ¥652 <span class="small">→ 第 2 页有价表</span></td></tr>
     <tr><th>1/3 弹性开关</th><td>A 法帕温泉躺平 / B 瑞丽 + 边境包车 / C 近郊野趣；1/2 晚 21:00 按体感拍板（地图上方可切 A/B/C 看路线）</td></tr>
     <tr><th>主基调</th><td>不赶景点、不换酒店：逛逛早市、吃小吃、喝咖啡、泡温泉、骑电驴、拍胶片</td></tr>
   </table>
@@ -1077,7 +1092,7 @@ __STEPS__
   <table class="kv">
     <tr><th>早点</th><td><b>烂路早点</b> ¥15（12 点售罄）· 银家早点 · 林氏圆子（圆子饵丝 + 甩粑粑）· 兰英锅贴（农垦路）</td></tr>
     <tr><th>正餐</th><td>品德宏·孔雀宴 ¥62 · 梦幻德宏 ¥51 · 勐焕傣家 ¥61 · 小瓦碴厨房 ¥85 · 爱华手抓饭 ¥45 · 圣亚庄园 ¥49 · 乔岩保应烧烤 ¥56</td></tr>
-    <tr><th>咖啡 / 甜品</th><td>勐焕老奶冷饮店 ¥15（泡鲁达、牛油果奶昔，偏甜可说少糖）· 阿喝咖啡（菩提店）· 小宇咖啡工坊 · 雷牙让书店 · 桔 Orange 民谣酒馆</td></tr>
+    <tr><th>咖啡 / 甜品</th><td>勐焕老奶冷饮店 ¥15（泡鲁达、牛油果奶昔，偏甜可说少糖）· 阿喝咖啡（菩提店）· 来回咖啡（孔雀湖店）· 雷牙让书店 · 桔 Orange 民谣酒馆</td></tr>
     <tr><th>放松</th><td><b>浪浪家缅式洗头屋</b>（6 店，人均 ¥73–99，人保路店到 24:00，需预约）· 棒棒洗头屋 / 秀秀家（备选）· <b>芒蚌明泉（法帕温泉）</b></td></tr>
     <tr><th>云游畅骑电驴</th><td>24.9–33 元/天 · 48 元/2 天 · 免费换电 · 任意门店还车（两人各 1 辆）</td></tr>
     <tr><th>避雷</th><td>秀华建水菊花烧烤（近期连差评，又贵又咸）· 网红大树屋咖啡（人多不禁烟）· 瑞丽活螃蟹总店 / 缅甸烧烤 ¥85（口碑争议）· 丙午街周一大集药材摊</td></tr>
@@ -1110,7 +1125,7 @@ __STEPS__
 
 <a class="next" href="pending.html">看第 2 页 · 预算与准备（预算表 + 准备事项表）→</a>
 </main>
-<footer>跨年芒市 · 两人总略 · 攻略页 · 2026-12-30 更新 v3.0（互动地图 + 动态行程）· 价格与信息为当日实查，出行前请以平台与门店为准</footer>
+<footer>跨年芒市 · 两人总略 · 攻略页 · 2026-12-30 更新 v3.1（全部点位坐标校准 + 里程重算）· 价格与信息为当日实查，出行前请以平台与门店为准</footer>
 <script>
 __JS__
 </script>
