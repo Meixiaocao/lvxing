@@ -1,0 +1,31 @@
+{
+  "source": "Esri World Street Map",
+  "attribution": "底图 © Esri World Street Map · 地图数据 © OpenStreetMap contributors",
+  "z": 14,
+  "tiles": 30,
+  "tile_range": [
+    12675,
+    7043,
+    12680,
+    7047
+  ],
+  "bbox": {
+    "south": 24.371,
+    "north": 24.448,
+    "west": 98.5075,
+    "east": 98.6344
+  },
+  "width": 1440,
+  "height": 960,
+  "jpeg_quality": 82,
+  "bytes": 127100,
+  "gpx0": [
+    3244847.559111111,
+    1803253.1161608226
+  ],
+  "gpx1": [
+    3246326.0512711112,
+    1804238.2909787523
+  ],
+  "used_tile_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+}
