@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跨年芒市 · 总略攻略</title><style>
+:root{--bg:#FAF6F0;--surface:#FFFFFF;--warm:#FFF8EE;--green:#1F4E3D;--green-soft:#EBF2EE;--gold:#D48A3B;--gold-soft:#FBF1E3;--red:#B84A39;--red-soft:#FDF0EE;--text:#2A2723;--muted:#6E675C;--line:#E6DDD0;--radius:14px;--shadow:0 2px 10px rgba(31,78,61,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;padding-bottom:40px}
+a{color:var(--green)}
+header{background:linear-gradient(135deg,#1A4334 0%,#1F4E3D 65%,#28624D 100%);color:#FFF;padding:20px 18px 16px}
+.kicker{display:inline-block;font-size:11px;letter-spacing:1.2px;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:20px}
+header h1{margin:8px 0 4px;font-size:23px;letter-spacing:.5px}
+header p{margin:0;font-size:12.5px;opacity:.88}
+nav.tabs{position:sticky;top:0;z-index:10;display:flex;gap:6px;background:var(--bg);padding:8px 14px;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;padding:8px 6px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);background:#F1EAE0}
+nav.tabs a.cur{background:var(--green);color:#FFF}
+main{max-width:760px;margin:0 auto;padding:12px 14px 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:12px 0}
+.card h2{margin:0 0 8px;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card h3{margin:12px 0 6px;font-size:15px}
+.small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;vertical-align:middle}
+.tag.A{background:var(--green-soft);color:var(--green)}
+.tag.B{background:var(--gold-soft);color:#8a5620}
+.tag.C{background:var(--red-soft);color:var(--red)}
+.tag.meta{background:#EFE9DF;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{width:30%;font-weight:600;color:#4a443b;white-space:nowrap}
+td.gold{color:var(--gold);font-weight:700}
+.box{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13.5px;background:#F7F3EC;border-left:3px solid #C9B08A}
+.box.green{background:var(--green-soft);border-left-color:var(--green)}
+.box.warn{background:var(--red-soft);border-left-color:var(--red)}
+.box.gold{background:var(--gold-soft);border-left-color:var(--gold)}
+.day{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#FFFDF9}
+.day h3{margin:0 0 4px;font-size:15.5px;color:var(--green)}
+.slot{display:flex;gap:10px;padding:5px 0;border-top:1px dashed #EDE4D6;font-size:13.5px}
+.slot:first-of-type{border-top:0}
+.slot-time{flex:0 0 84px;font-weight:700;color:var(--gold);font-size:12.5px;line-height:1.5;padding-top:1px}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FFFDF9}
+.opt h4{margin:0 0 4px;font-size:14.5px;color:var(--green)}
+.opt .price{font-weight:700;color:var(--gold)}
+.opt ul{margin:4px 0 0;padding-left:18px;font-size:13px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;background:var(--green-soft);color:var(--green);margin-right:4px}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.gold{background:var(--gold-soft);color:#8a5620}
+.photo{width:100%;max-height:300px;object-fit:cover;object-position:center top;border-radius:10px;display:block;margin:8px 0 2px}
+.hotel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#FFFDF9}
+.hotel h3{margin:0 0 4px;font-size:15.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hotel .p{font-size:15px;font-weight:700;color:var(--gold)}
+.hotel ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.hotel li{margin:2px 0}
+footer{max-width:760px;margin:0 auto;padding:8px 16px 24px;font-size:12px;color:var(--muted)}
+.next{display:block;text-decoration:none;background:var(--green);color:#FFF;border-radius:12px;text-align:center;padding:12px;font-weight:700;margin:16px 0 2px}
+.todo{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;background:#FFFDF9}
+.todo h3{margin:0 0 4px;font-size:15px}
+.todo .who{font-size:12px;color:var(--muted)}
+code{background:#F1EAE0;border-radius:5px;padding:0 4px;font-size:12.5px}
+</style></head><body>
+<header>
+  <span class="kicker">2027 跨年 · 两人总略 · 攻略</span>
+  <h1>跨年芒市 · 躺吃慢游攻略</h1>
+  <p>2027-01-01 周五 → 01-04 周一 · 2 人 · 3 晚固定住芒市 + 1/3 弹性开关 · 预算约 ¥5000</p>
+</header>
+<nav class="tabs"><a class="cur" href="index.html">一 · 攻略</a><a href="pending.html">二 · 待定项</a></nav>
+<main>
+
+<div class="card">
+  <h2>行程速览 <span class="tag meta">12/30 更新</span></h2>
+  <table>
+    <tr><th>去程（已出票）</th><td><b>1/1 10:20 DR5325</b> 贵阳 T2 → 12:10 德宏芒市<br><span class="small">2 人 ¥1031 · 免费托运 15kg/人 · 无餐食 · <b>09:50 值机截载</b></span></td></tr>
+    <tr><th>返程（待定）</th><td>1/4 13:00 <b>GY7318</b>（¥482/人，2 人 ¥964，余票少量）优先；备选 3U6442 13:10（¥570/人）<br><span class="small">→ 详见第 2 页「待定项」</span></td></tr>
+    <tr><th>住宿（待定）</th><td>3 晚不换房，¥350–550/晚，4 家飞猪实价可选（全季 ¥1561 / 森活野社 ¥1560 / 篱笆宿 ¥1177 / 梵溪花园 ¥940 双早）<br><span class="small">→ 详见第 2 页「待定项」</span></td></tr>
+    <tr><th>1/3 弹性开关</th><td>A 法帕温泉躺平 / B 瑞丽莫里雨林 + 边境包车 / C 近郊野趣；1/2 晚 21:00 按体感拍板</td></tr>
+    <tr><th>主基调</th><td>不赶景点、不换酒店：逛逛早市、吃小吃、喝咖啡、泡温泉、骑电驴、拍胶片</td></tr>
+  </table>
+  <div class="box green"><b>为什么这样排：</b>芒市很小，核心点位半天可逛完，重头戏是吃（全口味解锁德宏特色）、喝咖啡、晒太阳和放松；12 月白天约 20℃，早晚和风口很冷，穿洋葱叠穿。</div>
+</div>
+
+<div class="card">
+  <h2>预算拆解 <span class="small">两人总目标 ¥5000</span></h2>
+  <table>
+    <tr><th>机票</th><td>去程 ¥1031（已付）+ 返程 ≈¥964 = <b>≈¥1995</b></td></tr>
+    <tr><th>住宿 3 晚</th><td>¥940–1561（实价见第 2 页）</td></tr>
+    <tr><th>吃喝（人均 ¥50–100/天 × 4 天）</th><td>¥400–800</td></tr>
+    <tr><th>门票 + 温泉</th><td>¥230–400（双塔 + 法帕 ¥68/人）</td></tr>
+    <tr><th>电驴 / 打车 + 缅式洗头 + 咖啡</th><td>¥300–500</td></tr>
+    <tr><th>合计估算</th><td class="gold">¥3975–5345（若 1/3 切瑞丽包车 +¥350–400/天）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>逐日行程</h2>
+
+  <div class="day">
+    <h3>Day 1 · 1/1 周五 · 落地吃暖 + 银塔日落</h3>
+    <div class="slot"><span class="slot-time">08:05–12:10</span><span>08:05–08:15 出门（门到航站楼约 50 分钟）→ 09:00 前到贵阳 T2 → 10:20 DR5325 起飞 → 12:10 落地芒市 → 打车 / 接机约 17–20 分钟到住处放行李（12:50–13:15）。</span></div>
+    <div class="slot"><span class="slot-time">13:15</span><span><b>先吃第一顿热乎午饭（机上无餐）</b>：梵诗漫泰（缅甸 / 东南亚菜，人均约 ¥80–100）、小瓦碴厨房（¥85）或爱华手抓饭（¥45）。</span></div>
+    <div class="slot"><span class="slot-time">14:30–16:00</span><span>两人都会骑 → <b>云游畅骑各租 1 辆</b>（¥24.9–33/天/辆、¥48/2 天/辆，免费换电瓶，全市门店任意还车；广场 / 丙午街 / 傣族古镇 / 芒市花园都有店）→ 树包塔（免费，5 分钟）→ 菩提街棕榈大道 → 还来小吃店（黄墙红字）→ 阿喝咖啡（菩提店，香茅美式，避透风座）。</span></div>
+    <div class="slot"><span class="slot-time">16:15–18:45</span><span>进 <b>勐焕银塔</b>（¥40，天空之镜机位，浅色穿搭，一次看日落 + 亮灯；山顶风大加外套，风口不录口播）→ 金塔外圈远景（免票）→ 下山。</span></div>
+    <div class="slot"><span class="slot-time">19:00–22:30</span><span>晚饭 品德宏·孔雀宴（4802 评 / ¥62）或 梦幻德宏（2434 评 / ¥51），排队 &gt;30 分钟立刻切 勐焕傣家 / 圣亚庄园 → 新玩厂夜市轻逛（1 元串 / 甩粑粑 / 泡鲁达）→ <b>浪浪家缅式洗头屋</b>回血（6 店人均 ¥73–99；<b>人保路店营业到 24:00</b>，21:00–22:00 去可行，但<b>务必提前预约</b>；80 分钟团购 ¥92–111）。</span></div>
+    <div class="box gold"><b>Plan B</b>：晚上太冷不想吹风 → 桔 Orange 民谣酒馆室内微醺；下雨 → 雷牙让书店避雨 + 回住处休整。</div>
+  </div>
+
+  <div class="day">
+    <h3>Day 2 · 1/2 周六 · 早市烟火 + 午休 + 打跳</h3>
+    <div class="slot"><span class="slot-time">08:30–09:45</span><span>睡饱吃早点：<b>烂路早点</b>（¥15，<b>12 点售罄</b>）或 银家早点，替补 林氏圆子（圆子饵丝 + 甩粑粑）。</span></div>
+    <div class="slot"><span class="slot-time">10:00–11:45</span><span><b>丙午街上午集市</b>（12 点后收摊；手作豆荚 / 当季草莓蓝莓），顺路 云边裂织、载勐商店、物本源来 Wuben Living。</span></div>
+    <div class="slot"><span class="slot-time">12:00–15:15</span><span>午饭 丙午村傣家小院 或 兰英锅贴（农垦路）；14:00 回住处午休 + 拍午后阳光胶片人像。</span></div>
+    <div class="slot"><span class="slot-time">15:30–18:45</span><span>勐巴娜西珍奇园（¥38–40，散养孔雀 1 小时）→ <b>雷牙让书店</b>（半山看日落、互写 2027 年底明信片）。</span></div>
+    <div class="slot"><span class="slot-time">19:30–21:30</span><span>芒市广场打跳 → 烧烤 / 泡鲁达盲测 → <b>21:00 拍板 1/3 开关</b>（选 B 立刻约次日包车：¥350–400/天 5 座，元旦可能上浮，提前 1–2 天锁车）。</span></div>
+    <div class="box gold"><b>Plan B</b>：下雨 → 德宏州博物馆（免费，周一闭馆）+ 小宇咖啡工坊手冲；景区太挤 → 板过河湿地公园发呆。</div>
+  </div>
+
+  <div class="day">
+    <h3>Day 3 · 1/3 周日 · 按 A / B / C 开关执行</h3>
+    <table>
+      <tr><th>A 躺平温泉</th><td>睡到自然醒 → 孔雀湖 9km 电驴环湖 → 小宇咖啡工坊手冲 → 午后 / 傍晚 <b>法帕芒蚌明泉</b>（门票 ¥68 + 押金 ¥20，9:00–23:00；加 <b>¥198/间</b> 开私汤包间，2 大 2 小限 3 小时，含床 / 淋浴 / 露天小院 / 茶点；<b>必须自带泳衣泳帽</b>）→ 农家乐晚饭。打车 ¥20–35 或 1 路公交 ¥2，晚回不好打车。两人约 ¥200–300。</td></tr>
+      <tr><th>B 瑞丽雨林</th><td>包车 ¥350–400/天（5 座，高速另计，提前 1–2 天约）08:00 接 → 莫里热带雨林（¥34–35，2km 木栈道 + 60m 瀑布，备防蚊）→ 瑞丽午饭 勐卯宴 / 缅泰特优 → 一寨两国（¥30–40）→ 姐告口岸 + 金龙大酒店顶楼（¥20 观景）→ 17:00 返芒市。两人约 ¥500。</td></tr>
+      <tr><th>C 近郊野趣</th><td>上午半天包车看 上井坎榕树王 + 坝么瀑布（或孔雀谷 ¥65–98，含观光车）→ 下午回法帕温泉解乏。两人约 ¥300–400。</td></tr>
+    </table>
+    <div class="box">无论选哪条：17:30–19:00 回到芒市，晚上二刷最爱的小店或再做一次缅式洗头。</div>
+  </div>
+
+  <div class="day">
+    <h3>Day 4 · 1/4 周一 · 慢收尾返贵阳</h3>
+    <div class="slot"><span class="slot-time">09:00–10:30</span><span>睡饱吃稀豆粉 / 牛肉饵丝 → 顺路买 芒里花圃 现烤鲜花饼 / 咖啡豆手信。</span></div>
+    <div class="slot"><span class="slot-time">10:45–14:35</span><span>出发去德宏芒市机场 → 拟乘 13:00 GY7318 飞贵阳 → 14:35 抵龙洞堡 T2 → 地铁 50 分钟回家 → 先看猫的水粮与猫砂。</span></div>
+    <div class="box warn"><b>避坑红线</b>：1/4 正好是周一，<b>绝不上丙午街周一大集的药材摊</b>（「磨粉」天价套路）。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>吃 &amp; 放松清单 <span class="small">大众点评人数 / 人均</span></h2>
+  <table>
+    <tr><th>早点</th><td><b>烂路早点</b> ¥15（12 点售罄）· 银家早点 · 林氏圆子（圆子饵丝 + 甩粑粑）· 兰英锅贴（农垦路）</td></tr>
+    <tr><th>正餐</th><td>品德宏·孔雀宴 ¥62 · 梦幻德宏 ¥51 · 勐焕傣家 ¥61 · 小瓦碴厨房 ¥85 · 爱华手抓饭 ¥45 · 圣亚庄园 ¥49 · 乔岩保应烧烤 ¥56</td></tr>
+    <tr><th>咖啡 / 甜品</th><td>勐焕老奶冷饮店 ¥15（泡鲁达、牛油果奶昔，偏甜可说少糖）· 阿喝咖啡（菩提店）· 路上咖啡 · 小宇咖啡工坊 · 雷牙让书店 · 桔 Orange 民谣酒馆</td></tr>
+    <tr><th>放松</th><td><b>浪浪家缅式洗头屋</b>（6 店，人均 ¥73–99，人保路店到 24:00，需预约）· 棒棒洗头屋 / 秀秀家（备选）· <b>芒蚌明泉（法帕温泉）</b></td></tr>
+    <tr><th>云游畅骑电驴</th><td>24.9–33 元/天 · 48 元/2 天 · 免费换电 · 任意门店还车（两人各 1 辆）</td></tr>
+    <tr><th>避雷</th><td>秀华建水菊花烧烤（近期连差评，又贵又咸）· 网红大树屋咖啡（人多不禁烟）· 瑞丽活螃蟹总店 / 缅甸烧烤 ¥85（口碑争议）· 丙午街周一大集药材摊</td></tr>
+  </table>
+  <div class="box green"><b>点菜口诀</b>：撒撇（柠檬撒入门、苦撒本地）· 景颇鬼鸡 · 手抓饭 · 酸扒菜 · 牛扒烀 · 香茅草排骨 · 过手米线 · 铜瓢牛肉 · 稀豆粉 · 甩粑粑 · 牛肉饵丝。</div>
+</div>
+
+<div class="card">
+  <h2>机位 &amp; 器材</h2>
+  <table>
+    <tr><th>富士 X-T30 + XF 35mm F2</th><td>等效约 53mm，主场：胶片私服人像、小院光影、美食特写、老街人文。阳光 / 银塔 / 小院用 Classic Chrome 或 Reala Ace（高光 -1、阴影 -1、R+2 B-2）；早市 / 夜市用 Classic Neg，F2–F2.8。</td></tr>
+    <tr><th>Insta360 Ace Pro</th><td>超广角 + 防水，主场：Vlog A-roll、电驴骑行 POV、双人自拍、大建筑全景、温泉雾气 / 雨林水景。白天 4K30/60 + FlowState（Linear/Dewarp 拍人、ActionView 拍 POV），夜市与亮灯切 PureVideo。</td></tr>
+    <tr><th>8 大机位</th><td>勐焕银塔（16:15 入，日落 + 亮灯）· 大金塔外圈 · 菩提街 + 黄墙 + 树包塔 · 庭院小院 + 书店咖啡 · 丙午街集市 + 早点店 · 勐巴娜西珍奇园 · 法帕温泉（高湿）· 莫里雨林 + 边境（B 线）</td></tr>
+    <tr><th>Vlog 片名</th><td>《2027 逃去 20℃ 的边境小城：用 72 小时把胃喂饱》· 画面统一 9:16 竖屏 · 4 幕：反差开场 / 胃很忙三场盲测 / 慢与野高光 / 跨年仪式收尾</td></tr>
+  </table>
+  <div class="box green"><b>90 秒不打架法</b>：每个点位 30s Ace Pro 空镜环境音 → 30s Ace Pro 动态走入镜头 → 30s 富士定格硬照。<b>风口禁口播</b>：银塔、金塔、电驴风噪大，口播移到室内饭桌、小院或书店。</div>
+</div>
+
+<div class="card">
+  <h2>行前 &amp; 路上实用贴士</h2>
+  <ul style="margin:0;padding-left:18px;font-size:13.5px">
+    <li><b>穿搭</b>：白天约 20℃、早晚与风口冷 → 浅色长裙 / 针织 + 防风外套或轻羽绒，墨镜帽子 + 好走鞋；温泉与泳池需泳衣泳帽。</li>
+    <li><b>随身证件</b>：身份证原件随身带（瑞丽边境备查）；不租民族服，私服出片。</li>
+    <li><b>民航 3C</b>：充电宝要有清晰 3C 标识且 ≤100Wh，充电宝与相机 / Ace Pro 锂电池一律随身，严禁托运。</li>
+    <li><b>边境合规</b>：禁无人机，不拍哨所与执勤人员；佛寺着装得体。</li>
+    <li><b>时间红线</b>：早点店 6 点开、卖完 12 点前就收；丙午街集市 12 点收摊；1/4 周一大集避开药材摊。</li>
+    <li><b>打车</b>：芒市城区小，起步价绕城；法帕温泉晚上回程不好打车，建议傍晚前回或让店家帮叫车。</li>
+  </ul>
+</div>
+
+<a class="next" href="pending.html">看第 2 页 · 待定项（民宿 / 返程 / 1/3 开关）→</a>
+</main>
+<footer>跨年芒市 · 两人总略 · 攻略页 · 2026-12-30 更新 v2.0 · 价格与信息为当日实查，出行前请以平台与门店为准</footer>
+</body></html>
