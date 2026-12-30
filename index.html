@@ -55,6 +55,20 @@ footer{max-width:760px;margin:0 auto;padding:8px 16px 24px;font-size:12px;color:
 .todo h3{margin:0 0 4px;font-size:15px}
 .todo .who{font-size:12px;color:var(--muted)}
 code{background:#F1EAE0;border-radius:5px;padding:0 4px;font-size:12.5px}
+.map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.map-svg{display:block;width:100%;height:auto;min-width:600px}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.map-legend i{display:inline-block;width:26px;height:0;border-top:3px solid #D48A3B;border-radius:2px}
+.map-legend i.d2{border-top-color:#1F4E3D}
+.map-legend i.a{border-top:3px dashed #2F8F83}
+.map-legend i.b{border-top:3px dashed #7A5C9E}
+.map-legend i.c{border-top:3px dashed #3C6E9F}
+.map-timeline{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:680px){.map-timeline{grid-template-columns:1fr 1fr 1fr}}
+.map-tl{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#FFFDF9;font-size:12.5px;line-height:1.7}
+.map-tl b{display:block;font-size:12.5px;margin-bottom:2px}
+.maplink{display:inline-block;font-size:12.5px;font-weight:600;text-decoration:none;padding:1px 9px;border-radius:20px;background:var(--gold-soft);color:#8a5620}
 </style></head><body>
 <header>
   <span class="kicker">2027 跨年 · 两人总略 · 攻略</span>
@@ -65,7 +79,7 @@ code{background:#F1EAE0;border-radius:5px;padding:0 4px;font-size:12.5px}
 <main>
 
 <div class="card">
-  <h2>行程速览 <span class="tag meta">12/30 更新</span></h2>
+  <h2>行程速览 <span class="tag meta">12/30 更新</span> <a class="maplink" href="#map-card">看地图 →</a></h2>
   <table>
     <tr><th>去程（已出票）</th><td><b>1/1 10:20 DR5325</b> 贵阳 T2 → 12:10 德宏芒市<br><span class="small">2 人 ¥1031 · 免费托运 15kg/人 · 无餐食 · <b>09:50 值机截载</b></span></td></tr>
     <tr><th>返程（待定）</th><td>1/4 13:00 <b>GY7318</b>（¥482/人，2 人 ¥964，余票少量）优先；备选 3U6442 13:10（¥570/人，2 人 ¥1140）<br><span class="small">携程对照：GY7318 ¥350 起/人 + 机建燃油 ¥200 = 2 人 ¥1100（比飞猪贵 ¥136）；3U6442 ¥370 → 2 人 ¥1140 持平；携程不显示余票 → 详见第 2 页「待定项」</span></td></tr>
@@ -86,6 +100,135 @@ code{background:#F1EAE0;border-radius:5px;padding:0 4px;font-size:12.5px}
     <tr><th>电驴 / 打车 + 缅式洗头 + 咖啡</th><td>¥300–500</td></tr>
     <tr><th>合计估算</th><td class="gold">¥3975–5345（若 1/3 切瑞丽包车 +¥350–400/天）</td></tr>
   </table>
+</div>
+
+<div class="card" id="map-card">
+  <h2>地图与时间线路 <span class="small">示意图 · 非比例尺，距离/车程为实测参考</span></h2>
+  <div class="map-scroll">
+<svg class="map-svg" viewBox="0 0 760 560" width="100%" role="img" aria-label="跨年芒市行程示意图：金色 Day1 线路从机场经住处、午饭、树包塔菩提街、阿喝咖啡、银塔、大金塔外圈、晚饭、新玩厂夜市到浪浪家；绿色 Day2 线路从烂路早点经丙午街集市、午饭、住处午休、勐巴娜西珍奇园、雷牙让书店、芒市广场打跳到烧烤泡鲁达；青紫蓝三条虚线为 Day3 开关 A 温泉、B 瑞丽、C 近郊">
+<defs>
+<marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2F8F83"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7A5C9E"/></marker>
+<marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#3C6E9F"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="759" height="559" rx="14" fill="#FFFDF9" stroke="#E6DDD0"/>
+<ellipse cx="615" cy="150" rx="135" ry="105" fill="#EBF2EE" opacity="0.75"/>
+<ellipse cx="300" cy="330" rx="175" ry="120" fill="#FBF1E3" opacity="0.55"/>
+<ellipse cx="330" cy="30" rx="120" ry="42" fill="#EBF2EE" opacity="0.5"/>
+<path d="M700.0,360.0 L545.0,405.0" fill="none" stroke="#2F8F83" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrA)"/>
+<path d="M545,405 Q445,556 356,486" fill="none" stroke="#2F8F83" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" marker-end="url(#arrA)"/>
+<path d="M300,210 C420,215 530,270 570,345 C590,385 600,420 600,440" fill="none" stroke="#7A5C9E" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arrB)"/>
+<path d="M180,444 C100,400 25,280 77,110" fill="none" stroke="#3C6E9F" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arrC)"/>
+<path d="M72.0,444.0 L170.0,444.0 Q180.0,444.0 190.0,444.0 L262.0,444.0 Q272.0,444.0 269.9,434.2 L252.1,349.8 Q250.0,340.0 258.9,335.5 L336.1,296.5 Q345.0,292.0 354.0,287.6 L596.0,169.4 Q605.0,165.0 611.6,172.5 L648.4,214.5 Q655.0,222.0 647.2,228.3 L477.8,365.7 Q470.0,372.0 461.0,376.4 L397.0,407.6 Q388.0,412.0 398.0,412.3 L455.0,414.0" fill="none" stroke="#D48A3B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95.0,268.0 L153.6,197.7 Q160.0,190.0 169.1,185.9 L240.9,154.1 Q250.0,150.0 247.7,159.7 L182.3,434.3 Q180.0,444.0 183.7,434.7 L326.3,79.3 Q330.0,70.0 339.8,72.0 L555.2,116.0 Q565.0,118.0 555.6,121.3 L309.4,206.7 Q300.0,210.0 291.2,214.7 L215.0,255.0" fill="none" stroke="#1F4E3D" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+<circle cx="72" cy="444" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="72" cy="444" r="2" fill="#D48A3B"/>
+<circle cx="180" cy="444" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="180" cy="444" r="2" fill="#D48A3B"/>
+<circle cx="272" cy="444" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="272" cy="444" r="2" fill="#D48A3B"/>
+<circle cx="250" cy="340" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="250" cy="340" r="2" fill="#D48A3B"/>
+<circle cx="345" cy="292" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="345" cy="292" r="2" fill="#D48A3B"/>
+<circle cx="605" cy="165" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="605" cy="165" r="2" fill="#D48A3B"/>
+<circle cx="655" cy="222" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="655" cy="222" r="2" fill="#D48A3B"/>
+<circle cx="470" cy="372" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="470" cy="372" r="2" fill="#D48A3B"/>
+<circle cx="388" cy="412" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="388" cy="412" r="2" fill="#D48A3B"/>
+<circle cx="455" cy="414" r="5" fill="#FFFFFF" stroke="#D48A3B" stroke-width="2.6"/>
+<circle cx="455" cy="414" r="2" fill="#D48A3B"/>
+<circle cx="95" cy="268" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="95" cy="268" r="2" fill="#1F4E3D"/>
+<circle cx="160" cy="190" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="160" cy="190" r="2" fill="#1F4E3D"/>
+<circle cx="250" cy="150" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="250" cy="150" r="2" fill="#1F4E3D"/>
+<circle cx="330" cy="70" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="330" cy="70" r="2" fill="#1F4E3D"/>
+<circle cx="565" cy="118" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="565" cy="118" r="2" fill="#1F4E3D"/>
+<circle cx="300" cy="210" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="300" cy="210" r="2" fill="#1F4E3D"/>
+<circle cx="215" cy="255" r="5" fill="#FFFFFF" stroke="#1F4E3D" stroke-width="2.6"/>
+<circle cx="215" cy="255" r="2" fill="#1F4E3D"/>
+<circle cx="700" cy="360" r="5" fill="#FFFFFF" stroke="#2F8F83" stroke-width="2.6"/>
+<circle cx="700" cy="360" r="2" fill="#2F8F83"/>
+<circle cx="545" cy="405" r="5" fill="#FFFFFF" stroke="#2F8F83" stroke-width="2.6"/>
+<circle cx="545" cy="405" r="2" fill="#2F8F83"/>
+<circle cx="345" cy="478" r="5" fill="#FFFFFF" stroke="#2F8F83" stroke-width="2.6"/>
+<circle cx="345" cy="478" r="2" fill="#2F8F83"/>
+<circle cx="600" cy="455" r="5" fill="#FFFFFF" stroke="#7A5C9E" stroke-width="2.6"/>
+<circle cx="600" cy="455" r="2" fill="#7A5C9E"/>
+<circle cx="80" cy="95" r="5" fill="#FFFFFF" stroke="#3C6E9F" stroke-width="2.6"/>
+<circle cx="80" cy="95" r="2" fill="#3C6E9F"/>
+<circle cx="655" cy="300" r="4.5" fill="#FFFFFF" stroke="#9A8F7E" stroke-width="2"/>
+<text x="72" y="470" text-anchor="middle" font-size="12" font-weight="400" fill="#2A2723">德宏芒市机场</text>
+<text x="72" y="486" text-anchor="middle" font-size="11" font-weight="700" fill="#D48A3B">12:10 落地</text>
+<text x="122" y="431" text-anchor="end" font-size="11" font-weight="400" fill="#6E675C">打车 17–20 分钟</text>
+<text x="180" y="470" text-anchor="middle" font-size="12" font-weight="400" fill="#2A2723">住处（放行李）</text>
+<text x="180" y="486" text-anchor="middle" font-size="11" font-weight="700" fill="#D48A3B">12:50 到 · 14:00 午休</text>
+<text x="287" y="440" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">午饭·傣味</text>
+<text x="287" y="455" text-anchor="start" font-size="11" font-weight="700" fill="#D48A3B">13:15</text>
+<text x="268" y="358" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">树包塔·菩提街</text>
+<text x="268" y="373" text-anchor="start" font-size="11" font-weight="700" fill="#D48A3B">14:30 · 电驴 10 分钟</text>
+<text x="360" y="310" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">阿喝咖啡</text>
+<text x="360" y="325" text-anchor="start" font-size="11" font-weight="700" fill="#D48A3B">15:40</text>
+<text x="618" y="150" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">勐焕银塔</text>
+<text x="618" y="165" text-anchor="start" font-size="11" font-weight="700" fill="#D48A3B">16:15 进 · 日落</text>
+<text x="670" y="218" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">勐焕大金塔外圈</text>
+<text x="670" y="233" text-anchor="start" font-size="11" font-weight="700" fill="#D48A3B">18:00 · 免票</text>
+<text x="455" y="346" text-anchor="end" font-size="12" font-weight="400" fill="#2A2723">晚饭·孔雀宴</text>
+<text x="455" y="361" text-anchor="end" font-size="11" font-weight="700" fill="#D48A3B">19:00</text>
+<text x="373" y="408" text-anchor="end" font-size="12" font-weight="400" fill="#2A2723">新玩厂夜市</text>
+<text x="373" y="423" text-anchor="end" font-size="11" font-weight="700" fill="#D48A3B">20:30</text>
+<text x="455" y="434" text-anchor="middle" font-size="12" font-weight="400" fill="#2A2723">浪浪家·洗头</text>
+<text x="455" y="449" text-anchor="middle" font-size="11" font-weight="700" fill="#D48A3B">21:30</text>
+<text x="112" y="290" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">烂路早点</text>
+<text x="112" y="305" text-anchor="start" font-size="11" font-weight="700" fill="#1F4E3D">08:30</text>
+<text x="160" y="162" text-anchor="middle" font-size="12" font-weight="400" fill="#2A2723">丙午街集市</text>
+<text x="160" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#1F4E3D">10:00</text>
+<text x="250" y="118" text-anchor="middle" font-size="12" font-weight="400" fill="#2A2723">午饭·傣家小院</text>
+<text x="250" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#1F4E3D">12:00</text>
+<text x="330" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="#2A2723">勐巴娜西珍奇园</text>
+<text x="330" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1F4E3D">15:30 入园</text>
+<text x="578" y="108" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">雷牙让书店</text>
+<text x="578" y="123" text-anchor="start" font-size="11" font-weight="700" fill="#1F4E3D">17:00 日落</text>
+<text x="312" y="238" text-anchor="start" font-size="12" font-weight="400" fill="#2A2723">芒市广场</text>
+<text x="312" y="253" text-anchor="start" font-size="11" font-weight="700" fill="#1F4E3D">19:30 打跳</text>
+<text x="200" y="251" text-anchor="end" font-size="12" font-weight="400" fill="#2A2723">烧烤/泡鲁达</text>
+<text x="200" y="266" text-anchor="end" font-size="11" font-weight="700" fill="#1F4E3D">21:00</text>
+<text x="692" y="346" text-anchor="end" font-size="12" font-weight="400" fill="#2F8F83">孔雀湖 · 9km 环湖</text>
+<text x="530" y="400" text-anchor="end" font-size="12" font-weight="400" fill="#2A2723">小宇咖啡工坊</text>
+<text x="530" y="415" text-anchor="end" font-size="11" font-weight="700" fill="#2F8F83">A 线 · 温泉</text>
+<text x="335" y="484" text-anchor="end" font-size="12" font-weight="400" fill="#2F8F83">法帕芒蚌明泉</text>
+<text x="335" y="499" text-anchor="end" font-size="11" font-weight="700" fill="#2F8F83">8km · 15min</text>
+<text x="615" y="470" text-anchor="start" font-size="12" font-weight="400" fill="#7A5C9E">瑞丽·莫里瀑布</text>
+<text x="615" y="485" text-anchor="start" font-size="11" font-weight="700" fill="#7A5C9E">一寨两国 · ≈90km 包车</text>
+<text x="95" y="90" text-anchor="start" font-size="12" font-weight="400" fill="#3C6E9F">上井坎榕树王</text>
+<text x="95" y="105" text-anchor="start" font-size="11" font-weight="700" fill="#3C6E9F">坝么瀑布 · C 线近郊</text>
+<text x="655" y="286" text-anchor="middle" font-size="12" font-weight="400" fill="#6E675C">傣族古镇</text>
+<text x="610" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#1F4E3D">雷牙让山</text>
+</g>
+</svg>
+  </div>
+  <div class="map-legend">
+    <span><i></i>Day 1 金色实线</span>
+    <span><i class="d2"></i>Day 2 绿色实线</span>
+    <span><i class="a"></i>Day 3 A 温泉（青虚线）</span>
+    <span><i class="b"></i>Day 3 B 瑞丽（紫虚线）</span>
+    <span><i class="c"></i>Day 3 C 近郊（蓝虚线）</span>
+  </div>
+  <p class="small" style="margin:6px 0 0">点下方逐日行程看每一步细节。</p>
+  <div class="map-timeline">
+    <div class="map-tl"><b style="color:#B2701F">Day 1 · 1/1 周五</b>12:10 落地 → 12:50 住处放行李 → 13:15 午饭 → 14:30 租电驴·树包塔/菩提街 → 15:40 阿喝咖啡 → 16:15 银塔 → 18:00 金塔外圈 → 19:00 晚饭 → 20:30 新玩厂夜市 → 21:30 浪浪家洗头</div>
+    <div class="map-tl"><b style="color:#1F4E3D">Day 2 · 1/2 周六</b>08:30 烂路早点 → 10:00 丙午街集市 → 12:00 午饭 → 14:00 住处午休 → 15:30 珍奇园 → 17:00 雷牙让书店 → 19:30 芒市广场打跳 → 21:00 烧烤/泡鲁达</div>
+    <div class="map-tl"><b style="color:#2F8F83">Day 3 · 1/3 周日（三选一开关）</b>A 温泉：孔雀湖 9km 环湖 → 小宇咖啡 → 法帕芒蚌明泉（8km·15min）<br>B 瑞丽：莫里瀑布 / 一寨两国（≈90km，包车）<br>C 近郊：上井坎榕树王 / 坝么瀑布</div>
+  </div>
 </div>
 
 <div class="card">
