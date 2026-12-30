@@ -1,31 +1,75 @@
 {
   "source": "Esri World Street Map",
-  "attribution": "底图 © Esri World Street Map · 地图数据 © OpenStreetMap contributors",
-  "z": 14,
-  "tiles": 30,
-  "tile_range": [
-    12675,
-    7043,
-    12680,
-    7047
-  ],
-  "bbox": {
-    "south": 24.371,
-    "north": 24.448,
-    "west": 98.5075,
-    "east": 98.6344
+  "attribution": "底图 © Esri World Street Map · 数据 © OpenStreetMap contributors",
+  "city": {
+    "file": "map.jpg",
+    "source": "Esri World Street Map",
+    "z": 14,
+    "tiles": 35,
+    "tile_range": [
+      12675,
+      7043,
+      12681,
+      7047
+    ],
+    "tile_grid": [
+      7,
+      5
+    ],
+    "bbox": {
+      "south": 24.36711,
+      "north": 24.46715,
+      "west": 98.50342,
+      "east": 98.65723
+    },
+    "width": 1440,
+    "height": 1029,
+    "jpeg_quality": 82,
+    "bytes": 138566,
+    "gpx0": [
+      3244800.0,
+      1803008.0
+    ],
+    "gpx1": [
+      3246592.0,
+      1804288.0
+    ],
+    "used_tile_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
   },
-  "width": 1440,
-  "height": 960,
-  "jpeg_quality": 82,
-  "bytes": 127100,
-  "gpx0": [
-    3244847.559111111,
-    1803253.1161608226
-  ],
-  "gpx1": [
-    3246326.0512711112,
-    1804238.2909787523
-  ],
-  "used_tile_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+  "region": {
+    "file": "region.jpg",
+    "source": "Esri World Street Map",
+    "z": 8,
+    "tiles": 28,
+    "tile_range": [
+      197,
+      108,
+      203,
+      111
+    ],
+    "tile_grid": [
+      7,
+      4
+    ],
+    "bbox": {
+      "south": 21.94305,
+      "north": 27.05913,
+      "west": 97.03125,
+      "east": 106.875
+    },
+    "width": 900,
+    "height": 514,
+    "jpeg_quality": 80,
+    "bytes": 117933,
+    "gpx0": [
+      50432.0,
+      27648.0
+    ],
+    "gpx1": [
+      52224.0,
+      28672.0
+    ],
+    "used_tile_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+  },
+  "tiles_total": 63
 }
